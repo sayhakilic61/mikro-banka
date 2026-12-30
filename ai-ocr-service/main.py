@@ -16,7 +16,7 @@ import time
 import aio_pika
 from fastapi import FastAPI
 
-RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/")
+RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://localhost:5672/")
 
 EX_FANOUT = "check.fanout"     # giriş (fanout)
 EX_RESULTS = "results"         # çıkış (topic)
