@@ -18,7 +18,7 @@ import amqp from "amqplib";
 import Redis from "ioredis";
 import { decide } from "./rules.js";
 
-const RABBITMQ_URL = process.env.RABBITMQ_URL || "amqp://guest:guest@localhost:5672";
+const RABBITMQ_URL = process.env.RABBITMQ_URL || "amqp://localhost:5672";
 const REDIS_URL = process.env.REDIS_URL || "redis://localhost:6379";
 
 const EX_RESULTS = "results";
