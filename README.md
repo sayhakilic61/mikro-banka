@@ -98,13 +98,15 @@ cd risk-engine && node rules.test.js   # 15/15 test
    ```bash
    ssh <kullanıcı>@<NAS_IP>
    cd /volume1/docker/mikro-banka
+   cp .env.example .env
+   sed -i "s/^RABBITMQ_PASS=.*/RABBITMQ_PASS=$(openssl rand -hex 24)/" .env
    docker compose up -d --build
    ```
 4. Tarayıcıdan açın: **`http://<NAS_IP>:8080`**
 
 ### Yöntem B · UGOS Docker arayüzü (Container Station benzeri)
 
-1. Klasörü NAS'ın Docker paylaşımına yükleyin.
+1. `.env.example` dosyasını `.env` adıyla kopyalayıp `RABBITMQ_PASS` için güçlü bir şifre yazın, klasörü NAS'ın Docker paylaşımına yükleyin.
 2. Docker uygulamasında **"Compose / Proje Oluştur"** → `docker-compose.yml` dosyasını seçin.
 3. **Build & Start** deyin, `http://<NAS_IP>:8080` adresine gidin.
 
@@ -115,7 +117,7 @@ cd risk-engine && node rules.test.js   # 15/15 test
 | Dashboard | `8080` | Ana ekran |
 | Gateway (WS/API) | `3000` | nginx proxy'ler, doğrudan gerekmez |
 | AI health/metrics | `8000` | `http://NAS_IP:8000/metrics` |
-| RabbitMQ paneli | `15672` | `mikrobank / mikrobank123` |
+| RabbitMQ paneli | `15672` | Kullanıcı ve şifre `.env` dosyasında belirlenir |
 
 ---
 
@@ -173,7 +175,7 @@ git remote add origin git@github.com:<kullanıcı>/mikro-banka.git   # veya http
 git push -u origin main
 ```
 
-Klonlayan biri çalıştırmak için: `cp .env.example .env` → `docker compose up -d --build`.
+Klonlayan biri çalıştırmak için: `cp .env.example .env` → `.env` içinde `RABBITMQ_PASS` belirle → `docker compose up -d --build`.
 
 ---
 
