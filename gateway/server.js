@@ -14,7 +14,7 @@ import http from "http";
 import amqp from "amqplib";
 import { randomUUID } from "crypto";
 
-const RABBITMQ_URL = process.env.RABBITMQ_URL || "amqp://guest:guest@localhost:5672";
+const RABBITMQ_URL = process.env.RABBITMQ_URL || "amqp://localhost:5672";
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
 // --- RabbitMQ topolojisi (tüm servislerde ortak isimlendirme) ---
