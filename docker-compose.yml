@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-mikrobank}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-mikrobank123}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?.env dosyasinda RABBITMQ_PASS belirleyin}
     ports:
       - "${RABBITMQ_UI_PORT:-15672}:15672"   # Yönetim arayüzü (opsiyonel)
     volumes:
@@ -54,7 +54,7 @@ services:
     container_name: mb-gateway
     restart: unless-stopped
     environment:
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:-mikrobank123}@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:?.env dosyasinda RABBITMQ_PASS belirleyin}@rabbitmq:5672
       PORT: 3000
     ports:
       - "${GATEWAY_PORT:-3000}:3000"
@@ -72,7 +72,7 @@ services:
     container_name: mb-ai-ocr
     restart: unless-stopped
     environment:
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:-mikrobank123}@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:?.env dosyasinda RABBITMQ_PASS belirleyin}@rabbitmq:5672
       PORT: 8000
     ports:
       - "${AI_PORT:-8000}:8000"    # /health ve /metrics için
@@ -90,7 +90,7 @@ services:
     container_name: mb-compliance
     restart: unless-stopped
     environment:
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:-mikrobank123}@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:?.env dosyasinda RABBITMQ_PASS belirleyin}@rabbitmq:5672
       REDIS_URL: redis://redis:6379
     depends_on:
       rabbitmq:
@@ -108,7 +108,7 @@ services:
     container_name: mb-risk-engine
     restart: unless-stopped
     environment:
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:-mikrobank123}@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-mikrobank}:${RABBITMQ_PASS:?.env dosyasinda RABBITMQ_PASS belirleyin}@rabbitmq:5672
       REDIS_URL: redis://redis:6379
     depends_on:
       rabbitmq:
